@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Raj Kumar Avvaru, backend engineer</title>
+<link rel="canonical" href="https://raj-avvaru-25.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23030406'/%3E%3Cpath d='M5 25C9 10 20 8 27 9' fill='none' stroke='%23f4c58a' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='5.5' cy='24.5' r='3' fill='%23f4c58a'/%3E%3Ccircle cx='26.5' cy='9' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#030406">
+<meta property="og:type" content="website"><meta property="og:url" content="https://raj-avvaru-25.github.io/">
+<meta property="og:title" content="Raj Kumar Avvaru, backend engineer"><meta property="og:description" content="Backend engineer behind robotaxi fleets, creator commerce and enterprise cloud at Waymo, Meta, Zoox and Oracle.">
+<meta property="og:image" content="https://raj-avvaru-25.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Raj Kumar Avvaru, backend engineer. Robotaxi fleets, creator commerce and enterprise cloud at Waymo, Meta, Zoox and Oracle.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f4f5f7;--body:#c8ccd3;--mute:#959ba6;--line:rgba(255,255,255,.16);--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{background:#030406;scroll-behavior:smooth}
+body{color:var(--body);font:400 18px/1.56 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+h1,h2,h3{color:var(--ink);font-weight:500;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btns a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.34);color:var(--ink);font-size:16px;font-weight:500;text-decoration:none;background:rgba(3,4,6,.4);transition:background .2s,color .2s}
+.btns a:hover{background:rgba(255,255,255,.14)}
+.btns .main{background:#fff;border-color:#fff;color:#08090b}
+.btns .main:hover{background:#d9dce1}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#view{position:fixed;inset:0;background:#030406;overflow:hidden}
+.still #view{background:#030406 url(poster.jpg) center/cover}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s}
+#view.live canvas{opacity:1}
+.still #view canvas{display:none}
+#view::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,4,6,.92),rgba(3,4,6,.84) 28%,rgba(3,4,6,.42) 45%,transparent 60%)}
+.mark{position:absolute;z-index:1;left:0;top:0;opacity:0;transition:opacity .45s;font-size:13px;line-height:1;color:#fff;white-space:nowrap;margin:-34px 0 0 0;padding:4px 7px;border-radius:3px;background:rgba(3,4,6,.62)}
+.mark::before{content:"";position:absolute;left:0;top:0;width:1px;height:34px;background:linear-gradient(#fff,rgba(255,255,255,.3))}
+.mark.key{font-size:15px;font-weight:600}
+@media(max-width:899px){#view::after{background:linear-gradient(0deg,rgba(3,4,6,.94),rgba(3,4,6,.86) 42%,rgba(3,4,6,.35) 56%,transparent 68%)}}
+</style>
+<div id="view" aria-hidden="true"><canvas></canvas></div>
+
+<style>
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px var(--pad);font-size:15px;font-weight:500;color:var(--ink);background:linear-gradient(rgba(3,4,6,.94) 45%,rgba(3,4,6,.6) 74%,transparent)}
+header a{text-decoration:none;white-space:nowrap;padding:6px 0}
+header nav{display:flex;gap:clamp(14px,2vw,28px);color:#b4bac4}
+header nav a:hover,header .here{color:#fff}
+@media(max-width:860px){header .far{display:none}}
+</style>
+<header>
+  <a href="#top">Raj Kumar Avvaru</a>
+  <nav aria-label="Sections"><a class="far" href="#oracle">Oracle</a><a class="far" href="#zoox">Zoox</a><a class="far" href="#meta">Meta</a><a class="far" href="#waymo">Waymo</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<style>
+main{position:relative;z-index:2}
+.leg{height:185svh;margin-bottom:90svh}
+.hold{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:84px var(--pad) 32px;pointer-events:none}
+.say{pointer-events:auto;width:min(510px,41vw)}
+.say h2{font-size:clamp(38px,4.5vw,68px);margin-left:-.04em}
+.say .role{margin:14px 0 14px;color:var(--mute);font-size:16px}
+.say p+p{margin-top:12px}
+/* results: the number first, then what it means */
+.proof{list-style:none;padding:0;margin-top:22px}
+.proof li{display:grid;grid-template-columns:6.3em minmax(0,1fr);gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
+.proof b{color:var(--ink);font-size:24px;font-weight:500;letter-spacing:-.035em;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fine{margin-top:12px;font-size:14px;line-height:1.45;color:var(--mute)}
+#top{height:130svh}
+#top .hold{align-items:flex-end;padding-bottom:clamp(30px,7svh,76px)}
+#top .say{width:min(880px,64vw)}
+h1{font-size:clamp(46px,6.3vw,100px);line-height:.94;margin:0 0 .3em -.045em}
+#top p{max-width:33em;font-size:clamp(17px,1.4vw,20px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:680px;list-style:none;padding:20px 0 0;margin-top:26px;border-top:1px solid var(--line)}
+.stats b{display:block;color:var(--ink);font-size:clamp(26px,2.8vw,42px);font-weight:500;letter-spacing:-.045em;line-height:1.1}
+.stats span{display:block;margin-top:4px;font-size:15px;line-height:1.38}
+@media(max-width:899px){
+  .leg{margin-bottom:100svh}
+  .hold,#top .hold{align-items:flex-end;padding:76px var(--pad) max(22px,env(safe-area-inset-bottom))}
+  .say,#top .say{width:min(620px,100%)}
+  .say{font-size:16px;line-height:1.45}.say h2{font-size:clamp(31px,8.4vw,48px)}.say .role{margin:8px 0;font-size:14.5px}.say p+p{margin-top:8px}.btns{margin-top:18px}
+  .proof{margin-top:12px}.proof li{grid-template-columns:5.7em minmax(0,1fr);gap:10px;padding:8px 0;font-size:15px;line-height:1.35}.proof b{font-size:20px}.fine{margin-top:8px;font-size:13px}
+  .stats{gap:12px;margin-top:16px;padding-top:14px}.stats span{font-size:13px;line-height:1.3}
+}
+@media(min-width:900px) and (max-height:720px){.hold{padding-top:70px;padding-bottom:18px}.say{font-size:16px;line-height:1.45}.say h2{font-size:clamp(32px,3.4vw,46px)}.say .role{margin:8px 0}.proof{margin-top:12px}.proof li{padding:7px 0;font-size:15px}.proof b{font-size:21px}h1{font-size:clamp(44px,5.4vw,72px)}}
+</style>
+<section class="leg" id="top" data-shot>
+  <div class="hold"><div class="say">
+    <h1>I build backends that can't go down</h1>
+    <p>I'm Raj Kumar Avvaru. For six years I've built the systems behind robotaxi fleets, creator commerce and enterprise cloud, at Waymo, Meta, Zoox and Oracle.</p>
+    <ul class="stats">
+      <li><b>100M+</b><span>events a day through pipelines I designed at Meta</span></li>
+      <li><b>25+</b><span>robotaxi fleet services at Zoox, with zero unplanned downtime</span></li>
+      <li><b>500+</b><span>enterprise clouds set up by automation I built at Oracle</span></li>
+    </ul>
+    <div class="btns"><a class="main" href="#oracle">Fly through my career</a><a href="#work">Skip to my work</a></div>
+  </div></div>
+</section>
+
+<section class="leg" id="oracle" data-shot>
+  <div class="hold"><div class="say">
+    <h2>Days of setup, done in hours</h2>
+    <p class="role">Oracle, Hyderabad, 2019 to 2021</p>
+    <p>A new enterprise customer couldn't start until their cloud was built, and that took days. I turned the whole process into software.</p>
+    <ul class="proof">
+      <li><b>500+</b><span>enterprise customers set up automatically, from start to finish</span></li>
+      <li><b>45%</b><span>lower maintenance cost, from an analytics platform I built in Java and Spring</span></li>
+      <li><b>Monthly</b><span>upgrades across customer environments, automated end to end</span></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="leg" id="crossing" data-shot>
+  <div class="hold"><div class="say">
+    <h2>9,100 miles</h2>
+    <p class="role">August 2021</p>
+    <p>I left Oracle for a master's in computer science in Texas. I worked as a developer alongside it, and finished with a 4.0.</p>
+  </div></div>
+</section>
+
+<section class="leg" id="texas" data-shot>
+  <div class="hold"><div class="say">
+    <h2>Shipping before I graduated</h2>
+    <p class="role">Texas A&amp;M University, 2021 to 2023</p>
+    <ul class="proof">
+      <li><b>70,000+</b><span>students served by a university web app I built, including its database design and caching</span></li>
+      <li><b>Intern</b><span>at Zoox in 2022. I built push notifications for the rider app, across the backend, the messaging provider and iOS</span></li>
+      <li><b>Hired</b><span>by Zoox full time when I graduated</span></li>
+    </ul>
+  </div></div>
+</section>
+
+<style>
+.how{list-style:none;padding:0;margin-top:18px;display:grid;gap:8px;font-size:16px;line-height:1.42}
+.how b{color:var(--ink);font-weight:500}
+.board{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px clamp(18px,2.2vw,34px);margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.board div{display:flex;flex-direction:column-reverse}
+.board b{color:var(--ink);font-size:clamp(22px,2.1vw,30px);font-weight:500;letter-spacing:-.035em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.board span{font-size:14px;color:var(--mute);line-height:1.3}
+@media(max-width:899px){.how{margin-top:10px;gap:5px;font-size:15px;line-height:1.35}.board{margin-top:12px;padding-top:10px}.board span{font-size:13px}}
+</style>
+<section class="leg" id="zoox" data-shot>
+  <div class="hold"><div class="say">
+    <h2>Which car should come?</h2>
+    <p class="role">Zoox, 2023 to 2025. Primary author, ride matching service</p>
+    <p>Many servers choose at the same moment, any of them can crash, and two riders must never get the same car.</p>
+    <ul class="how">
+      <li><b>Filter</b> out the cars that can't take the ride.</li>
+      <li><b>Score</b> the rest, best fit first.</li>
+      <li><b>Claim</b> one. A claim expires by itself, so a crashed server can't keep a car stuck.</li>
+    </ul>
+    <div class="board" id="rides"><div><span>rides matched</span><b>0</b></div><div><span>average pickup</span><b>0 min 00 s</b></div><div><span>double-booked</span><b>0</b></div></div>
+    <p class="fine">Live on San Francisco's real streets, sped up 14 times. A demo made for this site, not Zoox code.</p>
+  </div></div>
+</section>
+
+<section class="leg" id="platform" data-shot>
+  <div class="hold"><div class="say">
+    <h2>Rebuilding a fleet platform while it ran</h2>
+    <p class="role">Zoox, 25+ services, zero unplanned downtime</p>
+    <ul class="proof">
+      <li><b>14</b><span>live services moved from Python to Java without stopping the fleet</span></li>
+      <li><b>50%</b><span>less time to build a new service, after I standardized API contracts across 20+ of them</span></li>
+      <li><b>20%</b><span>lower latency on the critical path, and a 20% lower integration error rate</span></li>
+      <li><b>43%</b><span>more test coverage, from 30 integration and end-to-end tests I wrote</span></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="leg" id="meta" data-shot>
+  <div class="hold"><div class="say">
+    <h2>From zero, for 50 million creators</h2>
+    <p class="role">Meta, 2025 to 2026</p>
+    <p>Facebook creators earn by recommending products. I built backend systems that connect them to stores like Amazon and Shopee, starting from the first version.</p>
+    <ul class="proof">
+      <li><b>300K+</b><span>creators brought on board by the sign-up flows and notifications I built</span></li>
+      <li><b>200%</b><span>increase in views of shoppable videos</span></li>
+      <li><b>10+</b><span>countries, with product catalogs feeding in from partners</span></li>
+      <li><b>100M+</b><span>events a day through the pipelines behind it</span></li>
+    </ul>
+    <p class="fine">Each flash is one event at that rate, 1,157 a second. <span id="events">0</span> since you opened this page.</p>
+  </div></div>
+</section>
+
+<style>
+.say .jump{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:center;gap:16px;margin:24px 0 8px;color:var(--ink);font-size:clamp(30px,3.3vw,50px);font-weight:500;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.jump i{height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),#fff)}
+@media(max-width:899px){.say .jump{margin:12px 0 4px}}
+</style>
+<section class="leg" id="reach" data-shot>
+  <div class="hold"><div class="say">
+    <h2>The creators nobody could see</h2>
+    <p class="role">Meta, one bug worth chasing</p>
+    <p>The system that decides which creators to reach was working from bad labels. I traced the mistake to its source upstream and fixed it.</p>
+    <p class="jump"><span>15,000</span><i></i><span>600,000+</span></p>
+    <p class="fine" style="margin-top:4px">creators we could reach. The city shows the same jump: one light in forty, then all of them.</p>
+    <ul class="proof">
+      <li><b>0 to 73%</b><span>test coverage, from a framework I built from scratch</span></li>
+      <li><b>AI tools</b><span>an LLM orchestration layer and knowledge base, in use by the team</span></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="leg" id="waymo" data-shot>
+  <div class="hold"><div class="say">
+    <h2>Back to robotaxis</h2>
+    <p class="role">Waymo, 2026 to now</p>
+    <p>I work on fleet orchestration, the software that runs many cars as one service. The details stay at work.</p>
+    <div class="btns"><a class="main" href="#work">See how I did it</a></div>
+  </div></div>
+</section>
+
+<style>
+#work{position:relative;background:#08090c;padding:clamp(110px,11vw,160px) var(--pad) clamp(80px,9vw,130px);min-height:100svh}
+.wrap{max-width:1180px;margin-inline:auto}
+#work h2{font-size:clamp(40px,5.4vw,80px);margin-left:-.04em}
+#work .lead{margin-top:18px;max-width:36em;font-size:clamp(18px,1.55vw,21px);line-height:1.5}
+#work h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;line-height:1.15}
+.bring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.6vw,52px) clamp(32px,6vw,96px);margin-top:clamp(38px,4.6vw,64px)}
+.bring>div{padding-top:20px;border-top:1px solid var(--line)}
+.bring p{margin-top:10px}
+.bring b,.case b,.jobs b{font-weight:500;color:var(--ink)}
+.part{margin-top:clamp(90px,10vw,150px)}
+@media(max-width:760px){.bring{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="work">
+  <div class="wrap">
+    <section>
+      <h2>What I bring</h2>
+      <div class="bring">
+        <div><h3>I own systems end to end</h3><p>I was the <b>primary author</b> of ride matching at Zoox. At Meta I built the creator affiliate backend <b>from its first version</b>.</p></div>
+        <div><h3>I change things without breaking them</h3><p><b>14 services</b> moved to a new language while live. Test coverage taken from <b>0 to 73%</b> at Meta and up <b>43%</b> at Zoox.</p></div>
+        <div><h3>I look for the real cause</h3><p>One mislabeled data source was hiding <b>39 of every 40 creators</b>. I also cut critical-path latency by <b>20%</b> and slow search queries by <b>about 30%</b>.</p></div>
+        <div><h3>I make the team faster</h3><p>New services in <b>half the time</b>. AI tools teammates use. <b>Two new graduates</b> mentored through design, onboarding and code review.</p></div>
+      </div>
+    </section>
+
+    <style>
+    .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:24px clamp(32px,6vw,96px);padding:clamp(32px,4vw,54px) 0;border-top:1px solid var(--line)}
+    .case .at{margin-top:8px;color:var(--mute);font-size:16px}
+    .case dl{display:grid;gap:16px}
+    .case dl>div{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:16px}
+    .case dt{color:var(--mute)}
+    .bars{display:grid;gap:9px;margin-top:22px;font-size:15px;color:var(--mute)}
+    .bars div{display:grid;grid-template-columns:4.2em minmax(0,1fr) 4.6em;gap:12px;align-items:center}
+    .bars i{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--c,#7f8795) var(--w),rgba(255,255,255,.08) var(--w))}
+    .bars b{font-variant-numeric:tabular-nums}
+    .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px;list-style:none;padding:0;font-size:15px}
+    .flow li{padding:11px 12px;border:1px solid var(--line);border-radius:8px;text-align:center;color:var(--ink)}
+    .flow li:last-child{background:#eef0f3;color:#08090b;border-color:#eef0f3}
+    #cases{margin-top:clamp(36px,4.4vw,60px)}
+    @media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.case dl>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+    </style>
+    <section class="part">
+      <h2>How I did it</h2>
+      <p class="lead">Five pieces of work, with the problem, the decision and what changed.</p>
+      <div id="cases">
+        <article class="case">
+          <div><h3>Matching robotaxis to rides</h3><p class="at">Zoox, primary author</p><ul class="flow"><li>Filter</li><li>Score</li><li>Claim</li></ul></div>
+          <dl><div><dt>Problem</dt><dd>If two servers pick the same car, someone is left on the curb. If a server crashes halfway through, a car can get stuck.</dd></div>
+          <div><dt>What I built</dt><dd>A service that rules out cars that can't go, scores the ones that can, then claims one. <b>Claims expire on their own</b>, so a crash frees the car.</dd></div>
+          <div><dt>Trade-off</dt><dd>One lock around everything would be simpler, but every ride would wait for the one before it.</dd></div></dl>
+        </article>
+        <article class="case">
+          <div><h3>14 services to Java, with the fleet running</h3><p class="at">Zoox, migration owner</p><div class="bars"><div><span>Before</span><i style="--w:100%"></i><b>100%</b></div><div><span>After</span><i style="--w:50%;--c:#eef0f3"></i><b>50%</b></div><span>Time to build a new service</span></div></div>
+          <dl><div><dt>Problem</dt><dd>The team had settled on Java, but 14 live services were still in Python. The fleet couldn't pause while they moved.</dd></div>
+          <div><dt>What I did</dt><dd>I owned the migration and kept each service behaving exactly as before. I also moved 20+ service APIs to code generated from shared contracts, and set up monitoring across Python and Java.</dd></div>
+          <div><dt>Result</dt><dd><b>Zero downtime.</b> New services take half the time to build, and the integration error rate fell 20%.</dd></div>
+          <div><dt>Built with</dt><dd>Java, Spring Boot, Spring Cloud Gateway, OpenAPI, Sentry, Honeycomb</dd></div></dl>
+        </article>
+        <article class="case">
+          <div><h3>Creator commerce from the first version</h3><p class="at">Meta, Affiliate Partnerships</p></div>
+          <dl><div><dt>Problem</dt><dd>Creators needed a way to earn from the products they recommend, and stores needed a way to reach those creators.</dd></div>
+          <div><dt>What I built</dt><dd>Sign-up flows for creators, a catalog system that takes in product feeds from Amazon and Shopee, and event pipelines that feed reporting and A/B tests.</dd></div>
+          <div><dt>Result</dt><dd><b>300,000+ creators</b> signed up and shoppable video views rose <b>200%</b>, across 10+ countries.</dd></div>
+          <div><dt>Built with</dt><dd>Hack and PHP, SQL, event-driven pipelines</dd></div></dl>
+        </article>
+        <article class="case">
+          <div><h3>The bug that hid most creators</h3><p class="at">Meta, creator ranking pipeline</p><div class="bars"><div><span>Before</span><i style="--w:2.5%"></i><b>15K</b></div><div><span>After</span><i style="--w:100%;--c:#eef0f3"></i><b>600K+</b></div><span>Creators we could reach</span></div></div>
+          <dl><div><dt>Problem</dt><dd>Only 15,000 creators counted as good enough to reach. That was far too few for a platform this size.</dd></div>
+          <div><dt>What I did</dt><dd>I followed the data upstream and found creators being put in the wrong category before they ever reached the ranking step.</dd></div>
+          <div><dt>Result</dt><dd>The pool grew from <b>15,000 to more than 600,000</b>.</dd></div></dl>
+        </article>
+        <article class="case">
+          <div><h3>Enterprise cloud setup in hours</h3><p class="at">Oracle</p></div>
+          <dl><div><dt>Problem</dt><dd>Setting up each customer's cloud took days, and environments then needed upgrading every month.</dd></div>
+          <div><dt>What I built</dt><dd>A web application that sets up customer environments on Oracle Cloud, plus automation for the monthly upgrades and for rotating database passwords.</dd></div>
+          <div><dt>Result</dt><dd><b>Days became hours</b> for more than 500 enterprise customers.</dd></div>
+          <div><dt>Built with</dt><dd>Java, Spring, Oracle Cloud, Docker, Jenkins</dd></div></dl>
+        </article>
+      </div>
+    </section>
+
+    <style>
+    .jobs{list-style:none;padding:0;margin-top:clamp(36px,4.4vw,60px)}
+    .jobs>li{display:grid;grid-template-columns:8.4em minmax(0,15em) minmax(0,1fr);gap:6px 32px;padding:26px 0;border-top:1px solid var(--line)}
+    .jobs>li>span{color:var(--mute);font-variant-numeric:tabular-nums}
+    #work .jobs h3{font-size:22px;letter-spacing:-.025em;line-height:1.3}
+    .jobs small{display:block;margin-top:2px;font-size:16px;font-weight:400;letter-spacing:0;color:var(--mute)}
+    .jobs ul{padding-left:1.1em;display:grid;gap:7px}
+    .jobs li::marker{color:var(--mute)}
+    @media(max-width:860px){.jobs>li{grid-template-columns:minmax(0,1fr);padding:22px 0}.jobs ul{margin-top:8px}}
+    </style>
+    <section class="part" id="experience">
+      <h2>Experience</h2>
+      <ol class="jobs">
+        <li><span>2026 to now</span><h3>Waymo<small>Software engineer</small></h3><p>Robotaxi fleet orchestration.</p></li>
+        <li><span>2025 to 2026</span><h3>Meta<small>Software engineer</small></h3><ul><li>Built the backend for creator affiliate partnerships from its first version, for <b>50M+ creators</b> in 10+ countries.</li><li>Drove <b>300K+ creator sign-ups</b> and a <b>200%</b> rise in shoppable video views.</li><li>Designed pipelines handling <b>100M+ events a day</b>, used for reporting and A/B tests.</li><li>Fixed upstream mislabeling, growing the reachable creator pool from 15,000 to <b>600,000+</b>.</li><li>Took test coverage from <b>0 to 73%</b> with a framework built from scratch.</li><li>Shipped an LLM orchestration layer and knowledge base the team uses.</li></ul></li>
+        <li><span>2023 to 2025</span><h3>Zoox<small>Software engineer</small></h3><ul><li>Primary author of the service that <b>matches robotaxis to rides</b>.</li><li>Moved <b>14 services</b> from Python to Java with zero downtime, on a platform of 25+.</li><li>Standardized API contracts across 20+ services, cutting new-service time by <b>50%</b> and the integration error rate by 20%.</li><li>Built three critical Spring Boot services, cutting critical-path latency by <b>20%</b>.</li><li>Added monitoring across 25+ services and cut search query time by about 30%.</li><li>Raised test coverage <b>43%</b>, mentored two new graduates and took on-call shifts.</li></ul></li>
+        <li><span>Summer 2022</span><h3>Zoox<small>Software engineering intern</small></h3><p>Built push notifications for the rider app, across the backend, the messaging provider and iOS.</p></li>
+        <li><span>2021 to 2023</span><h3>Texas A&amp;M<small>M.S. Computer Science, 4.0 GPA</small></h3><p>Also worked as a developer, building a web app used by <b>70,000+ students</b> in PHP and Laravel.</p></li>
+        <li><span>2019 to 2021</span><h3>Oracle<small>Software engineer, Hyderabad</small></h3><ul><li>Automated cloud setup for <b>500+ enterprise customers</b>, from days to hours.</li><li>Built an analytics platform in Java and Spring, cutting maintenance cost by <b>45%</b>.</li><li>Automated monthly upgrades across customer environments.</li></ul></li>
+        <li><span>To 2019</span><h3>Osmania University<small>B.E. Computer Science, Hyderabad</small></h3><p>Led development for my college's tech fest two years running: a chatbot guide in 2018, then a Unity survival game set in a 3D model of the campus.</p></li>
+      </ol>
+    </section>
+
+    <style>
+    .shots{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px clamp(32px,5vw,72px);align-items:start;margin-top:clamp(36px,4.4vw,60px)}
+    .shots img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+    .shots p{margin-top:10px}
+    .shots a,.two a{display:inline-block;margin-top:12px;color:var(--ink);text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.4)}
+    .shots a:hover,.two a:hover{text-decoration-color:#fff}
+    .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,6vw,96px);margin-top:clamp(40px,5vw,68px)}
+    .two>div{padding-top:20px;border-top:1px solid var(--line)}
+    .two p{margin-top:10px}
+    .kit{margin-top:clamp(36px,4.4vw,60px)}
+    .kit div{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:6px 32px;padding:16px 0;border-top:1px solid var(--line)}
+    .kit dt{color:var(--mute)}
+    .kit dd{color:var(--ink)}
+    @media(max-width:860px){.shots,.two{grid-template-columns:minmax(0,1fr)}.kit div{grid-template-columns:minmax(0,1fr)}}
+    </style>
+    <section class="part" id="projects">
+      <h2>What I build for fun</h2>
+      <div class="shots">
+        <img src="interviewer.jpg" width="1600" height="709" loading="lazy" alt="The interviewer in a scripted session: a whiteboard with a ride-sharing design, and the interviewer asking how a single Postgres instance holds a million writes a second.">
+        <div><h3>AI system design interviewer</h3><p>It watches your whiteboard, listens, interrupts at the right moment, then scores you with quotes from what you said. The bar moves with the level you pick, from mid to staff.</p><p>Plain rules decide when it may speak, a small model decides if it should, and a large one scores once. That keeps a session near <b style="color:var(--ink);font-weight:500">$0.35</b> by my estimate.</p><a href="https://github.com/Raj-Avvaru-25/mock-system-design-interviewer">Code on GitHub</a></div>
+      </div>
+      <div class="two">
+        <div><h3>ResumeLens</h3><p>Answers questions about résumés and shows which lines each answer came from. I tested every version against 16 questions, and learned that adding keyword search made it worse.</p><a href="https://github.com/Raj-Avvaru-25/resumelens">Code on GitHub</a></div>
+        <div><h3>Telugu Hub</h3><p>An Android TV app in Kotlin that lists new Telugu films and series on my own TV. It saves opening each streaming app to find something to watch.</p></div>
+      </div>
+    </section>
+
+    <section class="part" id="skills">
+      <h2>What I work with</h2>
+      <dl class="kit"><div><dt>Languages</dt><dd>Java, Python, Kotlin, PHP and Hack, SQL</dd></div><div><dt>Backend</dt><dd>Spring Boot, Spring Cloud Gateway, FastAPI, OpenAPI, event-driven pipelines</dd></div><div><dt>Cloud</dt><dd>AWS, Oracle Cloud, Docker, Kubernetes, Jenkins</dd></div><div><dt>Reliability</dt><dd>Sentry, Honeycomb, integration and end-to-end testing, on-call</dd></div><div><dt>AI</dt><dd>LLM orchestration, retrieval, evaluation, cost control</dd></div></dl>
+    </section>
+  </div>
+</div>
+
+<style>
+.gap{height:80svh}
+#contact{height:100svh;margin:0}
+#contact .hold{align-items:flex-end;padding-bottom:clamp(30px,8svh,84px)}
+#contact .fine{margin-top:26px;max-width:46em}
+#contact .say{width:min(560px,50vw)}
+@media(max-width:899px){#contact .say{width:100%}#contact .fine{margin-top:18px}}
+</style>
+<div class="gap"></div>
+<section class="leg" id="contact" data-shot>
+  <div class="hold"><div class="say">
+    <h2>Building something that can't go down?</h2>
+    <p style="margin-top:16px">I'd like to hear about it. LinkedIn is the quickest way to reach me.</p>
+    <div class="btns"><a class="main" href="https://www.linkedin.com/in/rajkumaravvaru">Message me on LinkedIn</a><a href="https://github.com/Raj-Avvaru-25">GitHub</a></div>
+    <p class="fine">Built with Claude and three.js. Streets and buildings © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Earth from NASA's Blue Marble and night lights, towns from GeoNames. Hills, clouds, traffic and window lights are approximated. Opinions are mine, not my employer's.</p>
+  </div></div>
+</section>
+</main>
+
+<script>
+{
+  const links = [...document.querySelectorAll('header nav a')], parts = links.map(a => document.querySelector(a.hash));
+  const mark = () => { const mid = innerHeight * .5; let on = -1; parts.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) on = i; }); links.forEach((a, i) => { a.classList.toggle('here', i === on); i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); };
+  addEventListener('scroll', mark, { passive: true }); mark();
+}
+</script>
+<script src="three.min.js"></script>
+<script src="flight.js"></script>
+</body>
+</html>
