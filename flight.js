@@ -317,6 +317,16 @@
         c += b * .85; vec2 v = q - .5; c *= 1. - dot(v, v) * .55; c = aces(c * 1.12); c = pow(c, vec3(1. / 2.2)); float g = fract(sin(dot(floor(q * size) + mod(time, 9.) * 61., vec2(12.9898, 78.233))) * 43758.5453); c += (g - .5) * .020; gl_FragColor = vec4(c, 1.); }`, { src: { value: null }, b0: { value: null }, b1: { value: null }, b2: { value: null }, b3: { value: null }, b4: { value: null }, time: U.time, size: { value: new T.Vector2() } });
     const run = (m, to) => { quad.material = m; gl.setRenderTarget(to); gl.render(flatScene, flatCam); };
     let quality = 1;
+    // Sharpness. If frames are slow, try a much smaller picture for a moment. Keep a smaller one only if that really was faster:
+    // browsers saving power hold every page to 30 frames a second, and then a smaller picture gains nothing.
+    let avg = 0, seen = 0, was = 0, kept = 1, fails = 0, rest = 0;
+    function tune(gap) {
+      if (gap >= 300 || fails > 1) return false; if (rest > 0) { rest--; return false; }
+      if (++seen <= 15) { avg = gap; return false; } avg += (gap - avg) * .08;
+      if (was) { if (seen < 45) return false; const helped = avg < was * .85; quality = helped ? kept * .82 : kept; if (!helped) { fails++; rest = 1200; } was = 0; seen = 0; return true; }
+      if (seen < 75 || avg <= 26 || quality <= .5) return false;
+      was = avg; kept = quality; quality *= .55; seen = 0; return true;
+    }
     function fit() {
       const b = stage.getBoundingClientRect(); W = b.width; H = b.height; if (!W || !H) return; const r = Math.min(devicePixelRatio || 1, small ? 2 : 1.75) * quality; gl.setPixelRatio(r); gl.setSize(W, H, false); const w = Math.max(2, W * r | 0), h = Math.max(2, H * r | 0);
       main.setSize(w, h); levels.forEach((l, i) => l.forEach(t => t.setSize(Math.max(2, w >> i + 1), Math.max(2, h >> i + 1)))); grade.uniforms.size.value.set(w, h); cam.aspect = W / H; cam.fov = W / H > 1.2 ? 36 : W / H > .8 ? 44 : 52; U.px.value = h / (2 * Math.tan(cam.fov * RAD / 2)); screen.set(w, h); dirty = true;
@@ -335,8 +345,8 @@
       sway[0] += (swayTo[0] - sway[0]) * Math.min(1, dt * 2); sway[1] += (swayTo[1] - sway[1]) * Math.min(1, dt * 2); reach.value = 46000 * (1 - Math.pow(1 - clamp(born / 6.5, 0, 1), 1.8)); pose(now); if (rides) rides.step(dt, now > 7.75 && now < 9.6 || now > 15.7 && now < 17.4);
       if (tally && now > 11 && now < 14) tally.textContent = Math.floor((performance.now() - opened) / 1000 * 1e8 / 86400).toLocaleString('en-US');
     }
-    let last = 0, raf = 0, slow = 0, count = 0; const cover = document.querySelector('#work'), hidden = () => { const r = cover.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; };
-    function frameLoop(t) { raf = 0; const dt = Math.min(.05, (t - last) / 1000 || .016), gap = t - last; last = t; step(dt); if (!hidden()) render(); if (++count > 30 && gap < 300 && quality > .5) { slow = slow * .95 + gap * .05; if (count > 90 && slow > 26) { quality *= .82; count = 0; slow = 0; fit(); } } if (hydReady) stage.classList.add('live'); wake(); }
+    let last = 0, raf = 0; const cover = document.querySelector('#work'), hidden = () => { const r = cover.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; };
+    function frameLoop(t) { raf = 0; const dt = Math.min(.05, (t - last) / 1000 || .016), gap = t - last; last = t; const shown = !hidden(); if (shown && tune(gap)) fit(); step(dt); if (shown) render(); if (hydReady) stage.classList.add('live'); wake(); }
     const wake = () => { if (!raf && !document.hidden && !calm.matches) raf = requestAnimationFrame(frameLoop); };
     const still = () => { born = 99; step(1); now = goal; U.time.value = 6; step(0); if (rides && now > 7.7) for (let i = 0; i < 120; i++) rides.step(.05, true); render(); if (hydReady) stage.classList.add('live'); };
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') swayTo = [e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1]; }, { passive: true });
